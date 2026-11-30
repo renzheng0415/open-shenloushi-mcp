@@ -1,8 +1,10 @@
 # open深楼市 (Open Shenzhen Real Estate) MCP Server
 
+[![Official MCP Registry](https://img.shields.io/badge/MCP%20Registry-io.github.renzheng0415%2Fopen--shenloushi-10b981)](https://registry.modelcontextprotocol.io/v0.1/servers/io.github.renzheng0415%2Fopen-shenloushi/versions/latest)
 [![Website](https://img.shields.io/badge/Website-openshenzhen.cn-blue)](https://www.openshenzhen.cn/research)
 [![English Edition](https://img.shields.io/badge/English-openshenzhen.cn%2Fen-teal)](https://www.openshenzhen.cn/en/research)
 [![MCP Protocol](https://img.shields.io/badge/MCP-Streamable%20HTTP-purple)](https://www.openshenzhen.cn/research/agent)
+[![Auth: None · Free](https://img.shields.io/badge/Auth-None%20%C2%B7%20Free-orange)](https://www.openshenzhen.cn/research/agent)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
 Public, anonymous, read-only **Model Context Protocol (MCP)** server and **OpenAPI 3.1** interface for **open深楼市** (`www.openshenzhen.cn`) — an open-data terminal for the Shenzhen real estate market.
@@ -17,6 +19,8 @@ Query official daily new-home subscriptions & signed contracts, unit-by-unit pri
 | :--- | :--- | :--- |
 | **Research Data MCP (10 tools)** | `https://www.openshenzhen.cn/api/research/mcp` | Streamable HTTP (`POST`, JSON-RPC 2.0) — official market metrics, new-home inventory, unit prices, resale deals, rental yields, land supply, policy docs |
 | **Real Estate News MCP (5 tools)** | `https://www.openshenzhen.cn/api/mcp` | Streamable HTTP (`POST`, JSON-RPC 2.0) — curated Shenzhen housing news, search, hot topics, timelines, daily briefings |
+| **Official MCP Registry** | `io.github.renzheng0415/open-shenloushi` | Listed in the [Official Model Context Protocol Registry](https://registry.modelcontextprotocol.io/v0.1/servers/io.github.renzheng0415%2Fopen-shenloushi/versions/latest) (`active`) |
+| **MCP Server Card** | `https://www.openshenzhen.cn/.well-known/mcp/server-card.json` | Domain-level MCP auto-discovery metadata (`/.well-known/mcp.json` also served) |
 | **OpenAPI 3.1 Spec** | `https://www.openshenzhen.cn/api/research/openapi.json` | Ready to import into Coze (扣子), Dify, Bailian (阿里云百炼), Tencent Yuanqi, or Custom GPTs |
 | **LLM Site Directory** | `https://www.openshenzhen.cn/llms.txt` | Concise AI-readable site map & data methodology (`llms-full.txt` also available) |
 | **Web Terminal (CN / EN)** | `https://www.openshenzhen.cn/research` · [`/en/research`](https://www.openshenzhen.cn/en/research) | Interactive dashboards, 135-area price cycle map, & [3D Property Map](https://www.openshenzhen.cn/open-shenzhen/) |
@@ -120,6 +124,58 @@ curl -sS -X POST https://www.openshenzhen.cn/api/research/mcp \
 - *"Search for new-home projects in Guangming District and look up the unit-by-unit price list for the top match."*
 - *"查一下深圳当前租售比最高的 10 个住宅小区，并附上所在区、官方参考租金和物业评级。"*
 - *"对比一下南山后海和宝安中心区今年二手样本参考价和近期新房在售库存。"*
+
+---
+
+## Live Verified Examples (真实实测调用示例)
+
+Below are actual responses returned anonymously by `https://www.openshenzhen.cn/api/research/mcp` (verified on 2026-11-30):
+
+### 1. Citywide Market Overview (`sz_market_overview`)
+
+```json
+{
+  "jsonrpc": "2.0",
+  "id": 1,
+  "method": "tools/call",
+  "params": { "name": "sz_market_overview", "arguments": {} }
+}
+```
+
+Sample output (abbreviated):
+
+```text
+深圳楼市全市成交统计（深圳市住建局，按各指标统计日）
+- 新增签约：统计日 2026-11-29 当日 50 套 | 近7日（11-23 ~ 11-29）728 套 | 本月 2536 套
+- 新增认购：统计日 2026-11-29 当日 25 套 | 近7日（11-23 ~ 11-29）220 套 | 本月 1405 套
+- 网签异动：统计日 2026-11-29 当日 5 套 | 近7日（11-23 ~ 11-29）64 套 | 本月 448 套
+- 二手网签：统计日 2026-11-29 当日 51 套 | 近7日（11-23 ~ 11-29）1084 套 | 本月 4044 套
+
+新房单盘当日排行 Top 10（统计日 2026-11-29，由每日 00:00 快照逐套比对产出；同名多批次预售证已合并统计；另监测到直录合同 22 套，按全市认购口径未计入认购）：
+  1. [龙岗] 方州瀚府（2证合并）：新增认购 +7，新增签约 +17，网签异动 0，待售 462套（entity_id=17835）
+  2. [龙华] 叠映轩：新增认购 +1，新增签约 +10，网签异动 0，待售 302套（entity_id=17756）
+```
+
+### 2. Community Rental Yield & Property Rating (`sz_community_yield_and_property`)
+
+```json
+{
+  "jsonrpc": "2.0",
+  "id": 2,
+  "method": "tools/call",
+  "params": {
+    "name": "sz_community_yield_and_property",
+    "arguments": { "q": "诺德假日花园", "limit": 2 }
+  }
+}
+```
+
+Sample output:
+
+```text
+深圳住宅小区租售比与物业体检（匹配 1 个小区，全市租售比均值 2.18%）：
+- [南山·南山街道] 诺德假日花园：参考租金 98元/㎡·月 | 房价基准 7.08万/㎡(成交均价20套) | 年化租售比 1.66% | 物业：深圳市诺德物业管理有限公司(AAA级 99.58分)
+```
 
 ---
 
