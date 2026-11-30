@@ -1,14 +1,14 @@
 {
-  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-10-17/server.schema.json",
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.renzheng0415/open-shenloushi",
   "title": "open深楼市 · Shenzhen Real Estate Open Data",
-  "description": "Read-only Shenzhen real estate MCP server: official daily subscriptions & signed contracts, unit-by-unit prices, project evaluations, resale samples, rental yields, and affordable housing.",
+  "description": "Read-only Shenzhen real estate MCP: daily filings, unit prices, resale deals & housing data.",
+  "version": "1.1.0",
+  "websiteUrl": "https://www.openshenzhen.cn/research/agent",
   "repository": {
     "url": "https://github.com/renzheng0415/open-shenloushi-mcp",
     "source": "github"
   },
-  "version": "1.1.0",
-  "websiteUrl": "https://www.openshenzhen.cn/research/agent",
   "remotes": [
     {
       "type": "streamable-http",
