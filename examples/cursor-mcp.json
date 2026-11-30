@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "open-shenloushi": {
+      "url": "https://www.openshenzhen.cn/api/research/mcp"
+    },
+    "open-shenloushi-news": {
+      "url": "https://www.openshenzhen.cn/api/mcp"
+    }
+  }
+}

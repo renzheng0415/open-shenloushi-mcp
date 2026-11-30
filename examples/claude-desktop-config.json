@@ -1,0 +1,20 @@
+{
+  "mcpServers": {
+    "open-shenloushi": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "mcp-remote",
+        "https://www.openshenzhen.cn/api/research/mcp"
+      ]
+    },
+    "open-shenloushi-news": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "mcp-remote",
+        "https://www.openshenzhen.cn/api/mcp"
+      ]
+    }
+  }
+}
