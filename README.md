@@ -1,6 +1,7 @@
 # open深楼市 (Open Shenzhen Real Estate) MCP Server
 
 [![Official MCP Registry](https://img.shields.io/badge/MCP%20Registry-io.github.renzheng0415%2Fopen--shenloushi-10b981)](https://registry.modelcontextprotocol.io/v0.1/servers/io.github.renzheng0415%2Fopen-shenloushi/versions/latest)
+[![已列入 mcpservers.org](https://mcpservers.org/badge.svg)](https://mcpservers.org/servers/renzheng0415/open-shenloushi-mcp)
 [![open深楼市 MCP connector](https://glama.ai/mcp/connectors/io.github.renzheng0415/open-shenloushi/badges/score.svg)](https://glama.ai/mcp/connectors/io.github.renzheng0415/open-shenloushi)
 [![Website](https://img.shields.io/badge/Website-openshenzhen.cn-blue)](https://www.openshenzhen.cn/research)
 [![English Edition](https://img.shields.io/badge/English-openshenzhen.cn%2Fen-teal)](https://www.openshenzhen.cn/en/research)
