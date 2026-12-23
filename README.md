@@ -12,7 +12,7 @@
 
 Public, anonymous, read-only **Model Context Protocol (MCP)** server and **OpenAPI 3.1** interface for **[open深楼市](https://www.openshenzhen.cn)** — an open-data terminal for the Shenzhen real estate market ([New-Home Unit Prices](https://www.openshenzhen.cn/research/projects) · [Resale Deals](https://www.openshenzhen.cn/research/resale-deals) · [Inventory Cycle](https://www.openshenzhen.cn/research/inventory) · [Buyer Q&A](https://www.openshenzhen.cn/research/qa)).
 
-Query official daily new-home subscriptions & signed contracts, unit-by-unit price lists (一房一价), 200+ project evaluations, resale transaction samples, gross rental yields across 4,318 communities, affordable housing & residential land supply, and daily housing policy briefings directly inside Claude, Cursor, Codex, ChatGPT, Dify, or Coze.
+Query official daily new-home subscriptions & signed contracts, unit-by-unit price lists (一房一价), 200+ project evaluations, resale transaction samples, gross rental yields across 4,318 communities, affordable housing & residential land supply, and daily housing policy briefings directly inside Claude, Cursor, Codex, ChatGPT, Dify, ModelScope (魔搭), TRAE Lite (原扣子), or Tencent Cloud ADP.
 
 ---
 
@@ -20,11 +20,11 @@ Query official daily new-home subscriptions & signed contracts, unit-by-unit pri
 
 | Interface | URL | Description |
 | :--- | :--- | :--- |
-| **Research Data MCP (11 tools)** | `https://www.openshenzhen.cn/api/research/mcp` | Streamable HTTP (`POST`, JSON-RPC 2.0) — official market metrics, new-home inventory, unit prices, resale deals, rental yields, land supply, policy docs |
+| **Research Data MCP (12 tools)** | `https://www.openshenzhen.cn/api/research/mcp` | Streamable HTTP (`POST`, JSON-RPC 2.0) — official market metrics, new-home inventory, unit prices, resale deals, rental yields, land supply, policy docs & feedback |
 | **Real Estate News MCP (5 tools)** | `https://www.openshenzhen.cn/api/mcp` | Streamable HTTP (`POST`, JSON-RPC 2.0) — curated Shenzhen housing news, search, hot topics, timelines, daily briefings |
 | **Official MCP Registry** | `io.github.renzheng0415/open-shenloushi` | Listed in the [Official Model Context Protocol Registry](https://registry.modelcontextprotocol.io/v0.1/servers/io.github.renzheng0415%2Fopen-shenloushi/versions/latest) (`active`) |
 | **MCP Server Card** | `https://www.openshenzhen.cn/.well-known/mcp/server-card.json` | Domain-level MCP auto-discovery metadata (`/.well-known/mcp.json` also served) |
-| **OpenAPI 3.1 Spec** | `https://www.openshenzhen.cn/api/research/openapi.json` | Ready to import into Coze (扣子), Dify, Bailian (阿里云百炼), Tencent Yuanqi, or Custom GPTs |
+| **OpenAPI 3.1 Spec** | `https://www.openshenzhen.cn/api/research/openapi.json` | Ready to import into TRAE Lite (原扣子), ModelScope (魔搭), Dify, Bailian (阿里云百炼), Tencent Cloud ADP (原腾讯元器), or Custom GPTs |
 | **LLM Site Directory** | `https://www.openshenzhen.cn/llms.txt` | Concise AI-readable site map & data methodology (`llms-full.txt` also available) |
 | **Official Website & Web Terminal** | [https://www.openshenzhen.cn](https://www.openshenzhen.cn) ([`/research`](https://www.openshenzhen.cn/research)) | Official Shenzhen real estate daily filings, unit-by-unit prices, resale deals, inventory cycle & 111-submarket data terminal |
 | **MCP & Agent Integration Guide** | [https://www.openshenzhen.cn/research/agent](https://www.openshenzhen.cn/research/agent) | Human-readable MCP setup guide, tool catalog & rate-limit documentation |
@@ -92,9 +92,9 @@ curl -sS -X POST https://www.openshenzhen.cn/api/research/mcp \
 
 ---
 
-## Available Tools (15 Read-Only Tools)
+## Available Tools (17 Tools: 16 Read-Only + 1 Feedback)
 
-### Research Data MCP (`/api/research/mcp` — 11 Tools)
+### Research Data MCP (`/api/research/mcp` — 12 Tools)
 
 | Tool | Arguments | Purpose |
 | :--- | :--- | :--- |
@@ -109,6 +109,7 @@ curl -sS -X POST https://www.openshenzhen.cn/api/research/mcp \
 | `sz_land_supply_and_affordable` | `tab`, `q`, `district`, `limit` | 527 residential land parcels, 1,158 talent/Anju/affordable housing projects, design change notices, & urban renewal records |
 | `sz_search_documents` | `q`, `topic`, `limit` | Search Shenzhen housing policies, school catchment rules, high-school quota notices, & buyer guides |
 | `sz_city_data` | `dataset`, `district`, `q`, `limit` | Query official Shenzhen city datasets: resident population, 351 metro stations, 1,350 parks, urban renewal approvals & flood points |
+| `sz_feedback` | `category`, `content`, `tool_name`, `query_summary` | Submit data correction notes or product feedback directly to the open深楼市 maintainer and return a ticket ID |
 
 ### Real Estate News MCP (`/api/mcp` — 5 Tools)
 
